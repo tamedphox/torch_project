@@ -1,0 +1,14 @@
+# model train
+
+python3 neural_style/neural_style.py train --dataset /home/ted/datasets/data/train/images/ --style-image /home/ted/datasets/wave.jpg --save-model-dir /home/ted/pytorch/examples/fast_neural_style/models/wave/ --epochs 2 --accel
+
+python3 neural_style/neural_style.py train --dataset /home/ted/datasets/data/train/images/  --style-image /home/ted/datasets/scream.jpg  --save-model-dir /home/ted/pytorch/examples/fast_neural_style/models/scream/ --epochs 2 --accel
+
+python3 neural_style/neural_style.py train --dataset /home/ted/datasets/data/train/images/  --style-image /home/ted/datasets/stary_night.jpg  --save-model-dir /home/ted/pytorch/examples/fast_neural_style/models/stary_night/ --epochs 2 --accel
+
+# onnx convert
+python3 ./convert_onnx.py models/scream/epoch_2_2025-11-22_21-51-08_100000.0_10000000000.0.model --name scream
+
+python3 ./pth2onnx.py 
+
+
